@@ -150,13 +150,21 @@ dialog .detail-info .visit:not([hidden]){grid-column:1}
 /* Ink curls travel from the mouth through the project composition. */
 .wind-layer{position:absolute;inset:0;pointer-events:none;z-index:7;overflow:visible;mix-blend-mode:multiply}
 .wind-gust{position:absolute;left:71%;top:51%;width:clamp(115px,16vw,215px);aspect-ratio:16/9;background:url('blowing-sprite.png') 61% 59.4%/554.375% 492.778% no-repeat;opacity:0;transform-origin:right center;will-change:transform,opacity}
-.wind-high{width:clamp(80px,11vw,155px);clip-path:inset(0 0 50% 0)}
-.wind-low{width:clamp(85px,12vw,165px);clip-path:inset(0 0 48% 0)}
-.wind-last{width:clamp(65px,9vw,125px);clip-path:inset(0 0 48% 0)}
+
+.wind-high,.wind-low,.wind-last{aspect-ratio:365/204;background-size:contain;background-position:center;background-repeat:no-repeat;clip-path:none;transition:opacity .4s}
+.wind-high{left:21%;top:-2%;width:clamp(145px,17vw,245px);background-image:url('wind-curl-top.png');--wind-x:43vw;--wind-y:28vh}
+.wind-low{left:9%;top:42%;width:clamp(150px,18vw,260px);background-image:url('wind-curl-pair.png');--wind-x:55vw;--wind-y:0vh}
+.wind-last{left:32%;top:81%;width:clamp(140px,16vw,230px);background-image:url('wind-curl-bottom.png');--wind-x:32vw;--wind-y:-27vh}
+.scene[data-state=open] .wind-high,.scene[data-state=open] .wind-low,.scene[data-state=open] .wind-last{opacity:1}
 .scene.is-blowing .wind-main{animation:wind-across 2.7s .45s cubic-bezier(.15,.55,.3,1) both}
-.scene.is-blowing .wind-high{animation:wind-above 2.8s .72s cubic-bezier(.15,.55,.3,1) both}
-.scene.is-blowing .wind-low{animation:wind-below 2.55s 1s cubic-bezier(.15,.55,.3,1) both}
-.scene.is-blowing .wind-last{animation:wind-under 2.1s 1.4s cubic-bezier(.15,.55,.3,1) both}
+.scene.is-blowing .wind-high{animation:curl-arrive 2.2s .75s var(--ease) both}
+.scene.is-blowing .wind-low{animation:curl-arrive 2.1s 1s var(--ease) both}
+.scene.is-blowing .wind-last{animation:curl-arrive 2s 1.35s var(--ease) both}
+@keyframes curl-arrive{
+0%{opacity:0;transform:translate(var(--wind-x),var(--wind-y)) scale(.35)}
+22%{opacity:.7}
+100%{opacity:1;transform:translate(0,0) scale(1)}
+}
 @keyframes wind-across{
 0%{opacity:0;transform:translate(0,0) scale(.45)}
 16%{opacity:1}
@@ -164,31 +172,13 @@ dialog .detail-info .visit:not([hidden]){grid-column:1}
 82%{opacity:.75}
 100%{opacity:0;transform:translate(-59vw,-45px) scale(.85)}
 }
-@keyframes wind-above{
-0%{opacity:0;transform:translate(-10px,0) scale(.45) rotate(-8deg)}
-15%{opacity:.9}
-62%{opacity:.85;transform:translate(-35vw,-21vh) scale(1) rotate(4deg)}
-100%{opacity:0;transform:translate(-51vw,-24vh) scale(.9) rotate(-5deg)}
-}
-@keyframes wind-below{
-0%{opacity:0;transform:translate(0,12px) scale(.4)}
-18%{opacity:.95}
-64%{opacity:.85;transform:translate(-30vw,9vh) scale(1.05) rotate(-10deg)}
-100%{opacity:0;transform:translate(-52vw,13vh) scale(.85) rotate(-18deg)}
-}
-@keyframes wind-under{
-0%{opacity:0;transform:translate(-10px,0) scale(.35)}
-20%{opacity:.85}
-65%{opacity:.75;transform:translate(-19vw,24vh) scale(1) rotate(4deg)}
-100%{opacity:0;transform:translate(-36vw,27vh) scale(.85) rotate(-6deg)}
-}
 .scene[data-state=open] .project{transition-duration:.8s,1.35s}
 .scene[data-state=open] .project:is(:hover,:focus-visible){transition-duration:.35s}
 @media(min-width:681px){.project{padding:6px 6px 0}.caption{font-size:clamp(10px,.87vw,14px);min-height:37px;padding:9px 4px 10px}.play-icon,.owl-cover .play-icon{width:34px;height:34px;font-size:13px}}
 @media(max-width:680px){
 .covers{width:82%;left:50%;gap:28px 17px}
 .wind-gust{left:58%;top:185px;width:125px}
-.wind-high{width:90px}.wind-low{width:95px}.wind-last{width:75px}
+.wind-high{left:31%;top:310px;width:150px;--wind-x:20vw;--wind-y:-100px}.wind-low{left:0;top:490px;width:145px;--wind-x:40vw;--wind-y:-270px}.wind-last{left:54%;top:730px;width:140px;--wind-x:0vw;--wind-y:-470px}
 }
 @media(prefers-reduced-motion:reduce){.wind-gust{display:none;animation:none!important;will-change:auto}.scene.is-blowing .portrait:not(.gaze):not(.wink){animation:none}}
 
