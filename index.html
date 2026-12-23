@@ -156,7 +156,7 @@ dialog .detail-info .visit:not([hidden]){grid-column:1}
 .wind-low{left:9%;top:42%;width:clamp(135px,14vw,200px);background-image:url('wind-curl-pair.png');--wind-x:55vw;--wind-y:0vh}
 .wind-last{left:32%;top:81%;width:clamp(130px,14vw,200px);background-image:url('wind-curl-bottom.png');--wind-x:32vw;--wind-y:-27vh}
 .scene[data-state=open] .wind-high,.scene[data-state=open] .wind-low,.scene[data-state=open] .wind-last{opacity:1}
-.scene.is-blowing .wind-main{animation:wind-across 2.7s .45s cubic-bezier(.15,.55,.3,1) both}
+
 .scene.is-blowing .wind-high{animation:curl-arrive 2.2s .75s var(--ease) both}
 .scene.is-blowing .wind-low{animation:curl-arrive 2.1s 1s var(--ease) both}
 .scene.is-blowing .wind-last{animation:curl-arrive 2s 1.35s var(--ease) both}
@@ -165,13 +165,7 @@ dialog .detail-info .visit:not([hidden]){grid-column:1}
 22%{opacity:.7}
 100%{opacity:1;transform:translate(0,0) scale(1)}
 }
-@keyframes wind-across{
-0%{opacity:0;transform:translate(0,0) scale(.45)}
-16%{opacity:1}
-55%{opacity:.9;transform:translate(-28vw,-12px) scale(1)}
-82%{opacity:.75}
-100%{opacity:0;transform:translate(-59vw,-45px) scale(.85)}
-}
+
 .scene[data-state=open] .project{transition-duration:.8s,1.35s}
 .scene[data-state=open] .project:is(:hover,:focus-visible){transition-duration:.35s}
 @media(min-width:681px){.project{padding:6px 6px 0}.caption{font-size:clamp(10px,.87vw,14px);min-height:37px;padding:9px 4px 10px}.play-icon,.owl-cover .play-icon{width:34px;height:34px;font-size:13px}}
@@ -190,7 +184,7 @@ dialog .detail-info .visit:not([hidden]){grid-column:1}
 <button class="closed-head" id="openHead" type="button" aria-expanded="false" aria-controls="projects" aria-label="Показать проекты">
 <span class="portrait"></span><span class="portrait gaze"></span><span class="portrait wink"></span>
 <span class="blow-pose blow-first" aria-hidden="true"></span><span class="blow-pose blow-second" aria-hidden="true"></span><span class="bubble">Хочешь узнать,<br>чему я научилась?</span></button>
-<div class="wind-layer" aria-hidden="true"><span class="wind-gust wind-main"></span><span class="wind-gust wind-high"></span><span class="wind-gust wind-low"></span><span class="wind-gust wind-last"></span></div>
+<div class="wind-layer" aria-hidden="true"><span class="wind-gust wind-high"></span><span class="wind-gust wind-low"></span><span class="wind-gust wind-last"></span></div>
 <div class="opening" id="projects" inert aria-hidden="true">
 <div class="covers">
 <button class="project portfolio" data-project="portfolio" style="--angle:-5deg;--delay:.14s">
